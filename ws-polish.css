@@ -1,0 +1,38 @@
+/* WS Experience v1 — opt-in marketing surfaces. No layout or business logic. */
+[data-ws-section]{--ws-section-accent:var(--ws-accent,#ffc785)}
+[data-ws-section]>h2,[data-ws-section]>.row>h2{position:relative}
+[data-ws-spotlight]{position:relative;isolation:isolate}
+.ws-spotlight{position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:2;opacity:0;overflow:hidden;background:radial-gradient(ellipse 46% 42% at var(--ws-x,50%) var(--ws-y,50%),var(--ws-glow,#fff2),transparent 100%);transition:opacity 180ms ease}
+[data-ws-spotlight]:focus-visible{outline-offset:5px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ [data-ws-spotlight]:hover>.ws-spotlight{opacity:1}
+ [data-ws-spotlight]:focus-within>.ws-spotlight{opacity:.3}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-ws-press]:not(:disabled):active{scale:.975}
+ [data-ws-press]{transition:scale .16s ease,background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+ [data-ws-press]:focus-visible{outline-offset:5px}
+ @supports(animation-timeline:scroll()){
+  [data-ws-depth]{animation:ws-depth linear both;animation-timeline:scroll(root);animation-range:0px 620px}
+  @keyframes ws-depth{from{translate:0 0;scale:1.03}to{translate:0 24px;scale:1.08}}
+  [data-ws-section]{animation:ws-section-tone linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+  @keyframes ws-section-tone{from{--ws-section-accent:transparent}to{--ws-section-accent:var(--ws-accent,#ffc785)}}
+  [data-ws-section]>h2:after,[data-ws-section]>.row>h2:after{content:"";display:block;height:2px;width:48px;background:var(--ws-section-accent);margin-top:14px;border-radius:2px;transform-origin:left;animation:ws-line linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  @keyframes ws-line{from{scale:0 1}to{scale:1 1}}
+ }
+}
+/* Cross-document transitions are enabled only on explicitly public pages.
+   No interception; unsupported browsers and reduced-motion navigate normally. */
+@view-transition{navigation:none}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root){animation:ws-page-out .15s ease both}
+ ::view-transition-new(root){animation:ws-page-in .24s ease-out both}
+ @keyframes ws-page-out{to{opacity:.25}}
+ @keyframes ws-page-in{from{opacity:.25}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ .ws-spotlight{display:none}
+ [data-ws-depth],[data-ws-section]{animation:none!important;translate:none;scale:none}
+ [data-ws-press]{transition:none!important;scale:none!important}
+}

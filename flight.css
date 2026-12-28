@@ -204,3 +204,15 @@ body:has(dialog[open]){overflow:hidden}
 .final h2{max-width:88%;text-wrap:balance}
 .panel .audio{font:800 14px Manrope}
 @media(max-width:420px){.final h2{font-size:clamp(27px,8.3vw,34px)}.small,.menu{min-height:44px}#links.open a{display:flex;align-items:center;min-height:44px}.rankHead{flex-wrap:wrap;gap:6px}}
+
+/* The flanking gameplay frames are also accessible gallery buttons. */
+body[data-ws-experience]{--ws-accent:#4ffaff;--ws-glow:#4ffaff30}
+.media .media-thumb{position:absolute;top:10%;width:38%;border-radius:14% / 7%;transform:translateX(-60%) rotate(-11deg);transition:transform .24s}
+.media .media-thumb:nth-child(2){transform:translateX(60%) rotate(11deg)}
+.media .media-thumb img{width:100%;display:block}
+.media .media-thumb:focus-visible{z-index:3}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .media .media-thumb:hover{transform:translateX(-66%) rotate(-8deg)}
+ .media .media-thumb:nth-child(2):hover{transform:translateX(66%) rotate(8deg)}
+}
+@media(prefers-reduced-motion:reduce){.media .media-thumb{transition:none}}

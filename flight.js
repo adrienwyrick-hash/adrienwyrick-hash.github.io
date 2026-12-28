@@ -19,6 +19,9 @@ if(modal){
    still.alt=descriptions[index]
  }
  reel.forEach((button,i)=>button.onclick=()=>showFrame(i))
+ document.querySelectorAll('.media-thumb[data-frame]').forEach(button=>button.onclick=()=>{
+   modal.showModal();showFrame(Number(button.dataset.frame))
+ })
  document.querySelectorAll('.watch').forEach(button=>button.onclick=()=>{modal.showModal();showFrame(0)})
  modal.querySelector('.close').onclick=()=>modal.close()
  modal.onclick=e=>{if(e.target===modal)modal.close()}
